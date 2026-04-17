@@ -1,0 +1,100 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #f4f4f4;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover {
+    color: #007bff;
+}
+
+/* Logout button */
+.logout-btn {
+    padding: 10px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    background: #1ca7b6;
+    padding: 20px;
+}
+
+/* Top bar */
+.top-bar {
+    background: #2c74d6;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Profile Section */
+.profile-section {
+    margin-top: 30px;
+}
+
+.profile-card {
+    background: white;
+    width: 350px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.profile-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-card button {
+    margin: 5px 5px 0 0;
+    padding: 8px 12px;
+    background: #2c74d6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.profile-card button:hover {
+    background: #1a4fa3;
+}

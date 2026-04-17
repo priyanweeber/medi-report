@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="medicineDB.js"></script>
+<script src="chatbot.js"></script>
+<title>MediReport</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+let cart = 0;
+
+function addToCart(){
+  cart++;
+  document.getElementById("cart-count").innerText = cart;
+}
+
+/* FETCH MEDICINES */
+window.onload = function () {
+  fetch("http://localhost:5000/medicines")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("medicineList");
+
+      data.forEach(med => {
+        const card = document.createElement("div");
+        card.classList.add("medicine-card");
+
+        card.innerHTML = `
+          <img src="${med.image}">
+          <h3>${med.name}</h3>
+          <p>${med.description}</p>
+          <h4>₹${med.price}</h4>
+          <button onclick="addToCart()">Add to Cart</button>
+        `;
+
+        container.appendChild(card);
+      });
+    })
+    .catch(() => {
+      // fallback demo
+      const demo = [
+        {name:"Paracetamol", price:20, image:"https://via.placeholder.com/150"},
+        {name:"Dolo 650", price:30, image:"https://via.placeholder.com/150"}
+      ];
+
+      const container = document.getElementById("medicineList");
+
+      demo.forEach(med => {
+        const card = document.createElement("div");
+        card.classList.add("medicine-card");
+
+        card.innerHTML = `
+          <img src="${med.image}">
+          <h3>${med.name}</h3>
+          <h4>₹${med.price}</h4>
+          <button onclick="addToCart()">Add to Cart</button>
+        `;
+
+        container.appendChild(card);
+      });
+    });
+};
+
+/* SEARCH */
+function searchMedicine() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".medicine-card");
+
+  cards.forEach(card => {
+    let name = card.innerText.toLowerCase();
+    card.style.display = name.includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- 🔷 NAVBAR -->
+<div class="navbar">
+
+  <div class="logo-section">
+    <div class="logo">MediReport</div>
+
+    <div class="location-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <select>
+        <option>Lucknow</option>
+        <option>Delhi</option>
+        <option>Mumbai</option>
+        <option>Bangalore</option> 
+        <option>Ballia</option>
+      </select>
+    </div>
+  </div>
+
+<input id="searchInput" 
+      type="text" 
+      placeholder="Search Medicines..." 
+      onkeyup="searchMedicine(event)">
+
+  <div class="nav-right">
+    <button class="login">Login</button>
+
+    <div class="cart-icon">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cart-count">0</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- 🔷 MENU -->
+<div class="menu">
+  <a href="medicines.html">Buy Medicines</a>
+  <a href="doctors.html">Find Doctors</a>
+  <a href="labtests.html">Lab Tests</a>
+  <a href="#">Health Records</a>
+  <a href="#">Buy Insurance</a>
+</div>
+
+<!-- 🔷 CATEGORY BAR -->
+<div class="category-bar">
+  <a class="active">Medi-Products</a>
+  <a>Baby Care</a>
+  <a>Nutritional Drinks</a>
+  <a>Women Care</a>
+  <a>Personal Care</a>
+  <a>Ayurveda</a>
+  <a>Health Devices</a>
+  <a>Home Essentials</a>
+</div>
+
+<div class="home-dynamics">
+
+<!-- 🔷 HERO -->
+<div class="hero">
+  <h1>Buy Medicines and Essentials</h1>
+  <input id="searchInput" 
+  type="text" 
+  placeholder="Search Medicines..." 
+  onkeyup="searchMedicine(event)">
+</div>
+
+
+
+<!-- 🔷 FEATURES -->
+<div class="features">
+
+  <div class="card upload" onclick="window.location.href='upload.html'">
+    <h3>Upload Test Report</h3>
+    <p>Get 20% off on Medicines</p>
+  </div>
+
+  <div class="card">
+    <h3>Doctor Appointment</h3>
+    <p>Book Now</p>
+  </div>
+
+  <div class="card">
+    <h3>Health Insurance</h3>
+    <p>Explore Plans</p>
+  </div>
+
+  <div class="card">
+    <h3>Lab Tests</h3>
+    <p>At Home</p>
+  </div>
+
+  <div class="card">
+    <h3>Medicine At Doorstep</h3>
+    <p>Easy Deals</p>
+  </div>
+
+</div>
+
+<!-- 🔷 CONDITIONS -->
+<div class="conditions">
+  <h2>Browse by Health Conditions</h2>
+
+  <div class="condition-grid">
+    <div class="condition">Diabetes Care</div>
+    <div class="condition">Cardiac Care</div>
+    <div class="condition">Stomach Care</div>
+    <div class="condition">Pain Relief</div>
+  </div>
+
+  <div class="condition-grid">
+    <div class="condition">Oral Care</div>
+    <div class="condition">Respiratory</div>
+    <div class="condition">Liver Care</div>
+    <div class="condition">Cold & Immunity</div>
+  </div>
+</div>
+
+</div>
+
+<!-- 🔷 CHAT -->
+<button id="chat-toggle">💬 AI Health Chat</button>
+
+<div id="chatbox">
+  <div id="chat-header">AI Health Assistant</div>
+
+  <div id="chat-messages"></div>
+
+  <div class="chat-input">
+    <input id="user-input" placeholder="Ask about medicine...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script src="chatbot.js"></script>
+
+<!-- 🔷 FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>About Apollo</h3>
+      <ul><li>About Us</li><li>FAQs</li></ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul><li>Doctor Consultation</li></ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Insurance</h3>
+      <ul><li>Health Insurance</li></ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Medi Report
+  </div>
+</footer>
+
+</body>
+</html>
